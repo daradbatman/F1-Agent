@@ -1,0 +1,12 @@
+F1_AGENT_IMPLEMENTATION.md
+.env
+uv.lock
+.venv
+__pycache__/
+.ruff_cache/
+
+# Ignore contents of folders but keep folders tracked
+data/wikipedia/*
+!data/wikipedia/.gitkeep
+chroma_db/*
+!chroma_db/.gitkeep
