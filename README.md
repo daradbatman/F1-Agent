@@ -7,7 +7,7 @@ A multi-agent backend system for answering Formula 1 questions. Natural language
 ```
 Chat UI  ──POST /chat──►  FastAPI Gateway
                               │
-                         ┌──────▼──────┐
+                         ┌────▼────────┐
                          │ Orchestrator │  (LangGraph supervisor)
                          └──────┬──────┘
                     ┌───────────┴───────────┐
@@ -15,12 +15,20 @@ Chat UI  ──POST /chat──►  FastAPI Gateway
            ┌────────────────┐    ┌──────────────────────┐
            │  F1 Data Agent │    │  Rules & Regs Agent  │
            │  (MCP client)  │    │   (RAG / ChromaDB)   │
-           └────────┬───────┘    └──────────────────────┘
+           └────────┬───────┘    └──────────┬───────────┘
+                    │                       │
+           ┌────────▼────────┐     ┌────────▼────────┐
+           │  f1-mcp-server  │     │   Wikipedia MD  │
+           │   (FastF1)      │     │     files       │
+           └────────┬────────┘     └─────────────────┘
                     │
-           ┌────────▼────────┐
-           │  F1 MCP Server  │
-           │ (Jolpica F1 API)│
-           └─────────────────┘
+          ┌─────────┴──────────┐
+          ▼                    ▼
+┌──────────────────┐  ┌────────────────────┐
+│  F1 Live Timing  │  │   Jolpica API      │
+│ (formula1.com)   │  │  (results/standings│
+│ telemetry, laps  │  │   schedules)       │
+└──────────────────┘  └────────────────────┘
 ```
 
 ## Prerequisites
